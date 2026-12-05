@@ -32,6 +32,8 @@ import { RoleDetailPage } from "@/pages/roles/RoleDetailPage";
 import { UsersPage } from "@/pages/UsersPage";
 import { UserFormPage } from "@/pages/users/UserFormPage";
 import { UserDetailPage } from "@/pages/users/UserDetailPage";
+import { StokBalancesPage } from "@/pages/StokBalancesPage";
+import { StokBalanceDetailPage } from "@/pages/stokBalances/StokBalanceDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -263,6 +265,22 @@ const MASTER_ROUTES = [
   },
 ];
 
+// Inventory Routes
+const INVENTORY_ROUTES = [
+  {
+    path: "/inventory/stok-balances",
+    element: (navigate: (path: string) => void) => (
+      <StokBalancesPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/inventory/stok-balances/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <StokBalanceDetailPage onNavigate={navigate} />
+    ),
+  },
+];
+
 // App Content
 function AppContent() {
   const location = useLocation();
@@ -285,6 +303,10 @@ function AppContent() {
 
         {/* Master Data */}
         {MASTER_ROUTES.map(({ path, element }) => (
+          <Route key={path} path={path} element={element(navigate)} />
+        ))}
+        {/* Inventory */}
+        {INVENTORY_ROUTES.map(({ path, element }) => (
           <Route key={path} path={path} element={element(navigate)} />
         ))}
         <Route
