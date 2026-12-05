@@ -1,4 +1,5 @@
 import type { StokBalance, StokMovementBrief } from "@/types/stokBalance";
+import { stokMovementService } from "@/services/stokMovementService";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api/v1";
@@ -136,39 +137,9 @@ export const stokBalanceService = {
     wirehouseId: number,
     ingredientId: number,
   ): Promise<{ data: StokMovementBrief[]; isLive: boolean }> {
-    try {
-      const params = new URLSearchParams();
-      if (wirehouseId > 0) params.set("wirehouse_id", String(wirehouseId));
-      if (ingredientId > 0) params.set("ingredient_id", String(ingredientId));
-
-      const response = await fetchWithTimeout(
-        `${API_BASE_URL}/inventory/stok-movements?${params.toString()}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        },
-        3000,
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const resJson: BackendResponse<StokMovementBrief[]> =
-        await response.json();
-      const list = resJson.datas ?? resJson.data ?? [];
-
-      return {
-        data: Array.isArray(list) ? list : [],
-        isLive: true,
-      };
-    } catch {
-      return {
-        data: [],
-        isLive: false,
-      };
-    }
+    return stokMovementService.getAll({
+      wirehouse_id: wirehouseId,
+      ingredient_id: ingredientId,
+    });
   },
 };
