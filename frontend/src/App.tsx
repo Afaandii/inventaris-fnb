@@ -39,6 +39,9 @@ import { StokMovementDetailPage } from "@/pages/stokMovements/StokMovementDetail
 import { StokAdjustmentsPage } from "@/pages/StokAdjustmentsPage";
 import { StokAdjustmentFormPage } from "@/pages/stokAdjustments/StokAdjustmentFormPage";
 import { StokAdjustmentDetailPage } from "@/pages/stokAdjustments/StokAdjustmentDetailPage";
+import { StokTransfersPage } from "@/pages/StokTransfersPage";
+import { StokTransferFormPage } from "@/pages/stokTransfers/StokTransferFormPage";
+import { StokTransferDetailPage } from "@/pages/stokTransfers/StokTransferDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -312,6 +315,24 @@ const INVENTORY_ROUTES = [
     path: "/inventory/stok-adjustments/detail/:id",
     element: (navigate: (path: string) => void) => (
       <StokAdjustmentDetailPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/inventory/stok-transfers",
+    element: (navigate: (path: string) => void) => (
+      <StokTransfersPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/inventory/stok-transfers/create",
+    element: (navigate: (path: string) => void) => (
+      <StokTransferFormPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/inventory/stok-transfers/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <StokTransferDetailPage onNavigate={navigate} />
     ),
   },
 ];
