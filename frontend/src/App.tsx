@@ -48,6 +48,9 @@ import { StokOpnameDetailPage } from "@/pages/stokOpnames/StokOpnameDetailPage";
 import { WastesPage } from "@/pages/WastesPage";
 import { WasteFormPage } from "@/pages/wastes/WasteFormPage";
 import { WasteDetailPage } from "@/pages/wastes/WasteDetailPage";
+import { ProductsPage } from "@/pages/ProductsPage";
+import { ProductFormPage } from "@/pages/products/ProductFormPage";
+import { ProductDetailPage } from "@/pages/products/ProductDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -379,6 +382,34 @@ const INVENTORY_ROUTES = [
   },
 ];
 
+// Product Routes
+const PRODUCT_ROUTES = [
+  {
+    path: "/product/products",
+    element: (navigate: (path: string) => void) => (
+      <ProductsPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/products/create",
+    element: (navigate: (path: string) => void) => (
+      <ProductFormPage mode="create" onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/products/edit/:id",
+    element: (navigate: (path: string) => void) => (
+      <ProductFormPage mode="edit" onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/products/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <ProductDetailPage onNavigate={navigate} />
+    ),
+  },
+];
+
 // App Content
 function AppContent() {
   const location = useLocation();
@@ -405,6 +436,10 @@ function AppContent() {
         ))}
         {/* Inventory */}
         {INVENTORY_ROUTES.map(({ path, element }) => (
+          <Route key={path} path={path} element={element(navigate)} />
+        ))}
+        {/* Product */}
+        {PRODUCT_ROUTES.map(({ path, element }) => (
           <Route key={path} path={path} element={element(navigate)} />
         ))}
         <Route
