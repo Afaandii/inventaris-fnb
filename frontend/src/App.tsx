@@ -51,6 +51,9 @@ import { WasteDetailPage } from "@/pages/wastes/WasteDetailPage";
 import { ProductsPage } from "@/pages/ProductsPage";
 import { ProductFormPage } from "@/pages/products/ProductFormPage";
 import { ProductDetailPage } from "@/pages/products/ProductDetailPage";
+import { ProductVariantsPage } from "@/pages/ProductVariantsPage";
+import { ProductVariantFormPage } from "@/pages/productVariants/ProductVariantFormPage";
+import { ProductVariantDetailPage } from "@/pages/productVariants/ProductVariantDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -406,6 +409,31 @@ const PRODUCT_ROUTES = [
     path: "/product/products/detail/:id",
     element: (navigate: (path: string) => void) => (
       <ProductDetailPage onNavigate={navigate} />
+    ),
+  },
+  // Product Variants Routes
+  {
+    path: "/product/product-variants",
+    element: (navigate: (path: string) => void) => (
+      <ProductVariantsPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/product-variants/create",
+    element: (navigate: (path: string) => void) => (
+      <ProductVariantFormPage mode="create" onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/product-variants/edit/:id",
+    element: (navigate: (path: string) => void) => (
+      <ProductVariantFormPage mode="edit" onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/product-variants/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <ProductVariantDetailPage onNavigate={navigate} />
     ),
   },
 ];

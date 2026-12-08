@@ -371,9 +371,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 {t.products.sectionVariants}
               </h3>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground">
-              {variants.length}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  handleNavigate(
+                    `/product/product-variants/create?product_id=${product.id_product}`,
+                  )
+                }
+                className="text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+              >
+                + {t.products.addVariantShortcut}
+              </button>
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground">
+                {variants.length}
+              </span>
+            </div>
           </div>
 
           {variants.length === 0 ? (
@@ -385,7 +398,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {variants.map((v) => (
                 <div
                   key={v.id_product_variant}
-                  className="p-3 rounded-xl border border-border/60 bg-muted/30 text-xs space-y-1"
+                  onClick={() =>
+                    handleNavigate(
+                      `/product/product-variants/detail/${v.id_product_variant}`,
+                    )
+                  }
+                  className="p-3 rounded-xl border border-border/60 bg-muted/30 hover:bg-muted/60 transition-colors text-xs space-y-1 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-foreground">
