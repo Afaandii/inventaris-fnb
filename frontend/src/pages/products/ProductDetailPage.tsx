@@ -432,9 +432,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 {t.products.sectionRecipes}
               </h3>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground">
-              {recipes.length}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  handleNavigate(
+                    `/product/recipes/create?product_id=${product.id_product}`,
+                  )
+                }
+                className="text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+              >
+                + {t.products.addRecipeShortcut}
+              </button>
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground">
+                {recipes.length}
+              </span>
+            </div>
           </div>
 
           {recipes.length === 0 ? (
@@ -446,7 +459,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {recipes.map((r) => (
                 <div
                   key={r.id_recipe}
-                  className="p-3 rounded-xl border border-border/60 bg-muted/30 text-xs space-y-1"
+                  onClick={() =>
+                    handleNavigate(`/product/recipes/detail/${r.id_recipe}`)
+                  }
+                  className="p-3 rounded-xl border border-border/60 bg-muted/30 hover:bg-muted/60 transition-colors text-xs space-y-1 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-foreground">
