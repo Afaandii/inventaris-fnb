@@ -499,9 +499,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 {t.products.sectionMenuItems}
               </h3>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground">
-              {menuItems.length}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  handleNavigate(
+                    `/product/menu-items/create?product_id=${product.id_product}`,
+                  )
+                }
+                className="text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+              >
+                + {t.products.addMenuItemShortcut}
+              </button>
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-muted text-foreground">
+                {menuItems.length}
+              </span>
+            </div>
           </div>
 
           {menuItems.length === 0 ? (
@@ -513,7 +526,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {menuItems.map((m) => (
                 <div
                   key={m.id_menu_item}
-                  className="p-3 rounded-xl border border-border/60 bg-muted/30 text-xs space-y-1"
+                  onClick={() =>
+                    handleNavigate(`/product/menu-items/detail/${m.id_menu_item}`)
+                  }
+                  className="p-3 rounded-xl border border-border/60 bg-muted/30 hover:bg-muted/60 transition-colors text-xs space-y-1 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold text-foreground">
