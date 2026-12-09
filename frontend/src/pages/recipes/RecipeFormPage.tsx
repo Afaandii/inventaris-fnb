@@ -567,9 +567,24 @@ export const RecipeFormPage: React.FC<RecipeFormPageProps> = ({
 
           {isEdit ? (
             <div className="space-y-3">
-              <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs">
-                <Info className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{t.recipes.editItemsNotice}</span>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs">
+                <div className="flex items-start gap-2.5">
+                  <Info className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{t.recipes.editItemsNotice}</span>
+                </div>
+                {effectiveRecipeId && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleNavigate(
+                        `/product/recipe-items?recipe_id=${effectiveRecipeId}`,
+                      )
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-semibold shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
+                  >
+                    {t.recipes.manageItemsBtn}
+                  </button>
+                )}
               </div>
 
               {existingItems.length > 0 && (
