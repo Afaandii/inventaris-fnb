@@ -60,6 +60,9 @@ import { RecipeDetailPage } from "@/pages/recipes/RecipeDetailPage";
 import { RecipeItemsPage } from "@/pages/RecipeItemsPage";
 import { RecipeItemFormPage } from "@/pages/recipeItems/RecipeItemFormPage";
 import { RecipeItemDetailPage } from "@/pages/recipeItems/RecipeItemDetailPage";
+import { MenuItemsPage } from "@/pages/MenuItemsPage";
+import { MenuItemFormPage } from "@/pages/menuItems/MenuItemFormPage";
+import { MenuItemDetailPage } from "@/pages/menuItems/MenuItemDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -490,6 +493,31 @@ const PRODUCT_ROUTES = [
     path: "/product/recipe-items/detail/:id",
     element: (navigate: (path: string) => void) => (
       <RecipeItemDetailPage onNavigate={navigate} />
+    ),
+  },
+  // Menu Items Routes
+  {
+    path: "/product/menu-items",
+    element: (navigate: (path: string) => void) => (
+      <MenuItemsPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/menu-items/create",
+    element: (navigate: (path: string) => void) => (
+      <MenuItemFormPage mode="create" onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/menu-items/edit/:id",
+    element: (navigate: (path: string) => void) => (
+      <MenuItemFormPage mode="edit" onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/product/menu-items/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <MenuItemDetailPage onNavigate={navigate} />
     ),
   },
 ];
