@@ -63,6 +63,9 @@ import { RecipeItemDetailPage } from "@/pages/recipeItems/RecipeItemDetailPage";
 import { MenuItemsPage } from "@/pages/MenuItemsPage";
 import { MenuItemFormPage } from "@/pages/menuItems/MenuItemFormPage";
 import { MenuItemDetailPage } from "@/pages/menuItems/MenuItemDetailPage";
+import { ProductionsPage } from "@/pages/ProductionsPage";
+import { ProductionFormPage } from "@/pages/productions/ProductionFormPage";
+import { ProductionDetailPage } from "@/pages/productions/ProductionDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -522,6 +525,28 @@ const PRODUCT_ROUTES = [
   },
 ];
 
+// Production Routes
+const PRODUCTION_ROUTES = [
+  {
+    path: "/production/productions",
+    element: (navigate: (path: string) => void) => (
+      <ProductionsPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/production/productions/create",
+    element: (navigate: (path: string) => void) => (
+      <ProductionFormPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/production/productions/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <ProductionDetailPage onNavigate={navigate} />
+    ),
+  },
+];
+
 // App Content
 function AppContent() {
   const location = useLocation();
@@ -552,6 +577,10 @@ function AppContent() {
         ))}
         {/* Product */}
         {PRODUCT_ROUTES.map(({ path, element }) => (
+          <Route key={path} path={path} element={element(navigate)} />
+        ))}
+        {/* Production */}
+        {PRODUCTION_ROUTES.map(({ path, element }) => (
           <Route key={path} path={path} element={element(navigate)} />
         ))}
         <Route
