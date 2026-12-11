@@ -66,6 +66,9 @@ import { MenuItemDetailPage } from "@/pages/menuItems/MenuItemDetailPage";
 import { ProductionsPage } from "@/pages/ProductionsPage";
 import { ProductionFormPage } from "@/pages/productions/ProductionFormPage";
 import { ProductionDetailPage } from "@/pages/productions/ProductionDetailPage";
+import { PurchaseOrdersPage } from "@/pages/PurchaseOrdersPage";
+import { PurchaseOrderFormPage } from "@/pages/purchaseOrders/PurchaseOrderFormPage";
+import { PurchaseOrderDetailPage } from "@/pages/purchaseOrders/PurchaseOrderDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -547,6 +550,28 @@ const PRODUCTION_ROUTES = [
   },
 ];
 
+// Purchasing Routes
+const PURCHASING_ROUTES = [
+  {
+    path: "/purchasing/purchase-orders",
+    element: (navigate: (path: string) => void) => (
+      <PurchaseOrdersPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/purchasing/purchase-orders/create",
+    element: (navigate: (path: string) => void) => (
+      <PurchaseOrderFormPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/purchasing/purchase-orders/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <PurchaseOrderDetailPage onNavigate={navigate} />
+    ),
+  },
+];
+
 // App Content
 function AppContent() {
   const location = useLocation();
@@ -581,6 +606,10 @@ function AppContent() {
         ))}
         {/* Production */}
         {PRODUCTION_ROUTES.map(({ path, element }) => (
+          <Route key={path} path={path} element={element(navigate)} />
+        ))}
+        {/* Purchasing */}
+        {PURCHASING_ROUTES.map(({ path, element }) => (
           <Route key={path} path={path} element={element(navigate)} />
         ))}
         <Route
