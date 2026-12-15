@@ -69,6 +69,9 @@ import { ProductionDetailPage } from "@/pages/productions/ProductionDetailPage";
 import { PurchaseOrdersPage } from "@/pages/PurchaseOrdersPage";
 import { PurchaseOrderFormPage } from "@/pages/purchaseOrders/PurchaseOrderFormPage";
 import { PurchaseOrderDetailPage } from "@/pages/purchaseOrders/PurchaseOrderDetailPage";
+import { SalesOrdersPage } from "@/pages/SalesOrdersPage";
+import { SalesOrderFormPage } from "@/pages/salesOrders/SalesOrderFormPage";
+import { SalesOrderDetailPage } from "@/pages/salesOrders/SalesOrderDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -572,6 +575,28 @@ const PURCHASING_ROUTES = [
   },
 ];
 
+// Sales Routes
+const SALES_ROUTES = [
+  {
+    path: "/sales/sales-orders",
+    element: (navigate: (path: string) => void) => (
+      <SalesOrdersPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/sales/sales-orders/create",
+    element: (navigate: (path: string) => void) => (
+      <SalesOrderFormPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/sales/sales-orders/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <SalesOrderDetailPage onNavigate={navigate} />
+    ),
+  },
+];
+
 // App Content
 function AppContent() {
   const location = useLocation();
@@ -610,6 +635,10 @@ function AppContent() {
         ))}
         {/* Purchasing */}
         {PURCHASING_ROUTES.map(({ path, element }) => (
+          <Route key={path} path={path} element={element(navigate)} />
+        ))}
+        {/* Sales */}
+        {SALES_ROUTES.map(({ path, element }) => (
           <Route key={path} path={path} element={element(navigate)} />
         ))}
         <Route
