@@ -75,6 +75,8 @@ import { SalesOrderDetailPage } from "@/pages/salesOrders/SalesOrderDetailPage";
 import { PaymentsPage } from "@/pages/PaymentsPage";
 import { PaymentFormPage } from "@/pages/payments/PaymentFormPage";
 import { PaymentDetailPage } from "@/pages/payments/PaymentDetailPage";
+import { SalesOrderItemsPage } from "@/pages/SalesOrderItemsPage";
+import { SalesOrderItemDetailPage } from "@/pages/salesOrderItems/SalesOrderItemDetailPage";
 import { useTheme } from "@/hooks/useTheme";
 
 // Route Definitions
@@ -615,6 +617,19 @@ const SALES_ROUTES = [
     path: "/sales/payments/detail/:id",
     element: (navigate: (path: string) => void) => (
       <PaymentDetailPage onNavigate={navigate} />
+    ),
+  },
+  // Sales Order Items Routes (Read-only Ledger)
+  {
+    path: "/sales/sales-order-items",
+    element: (navigate: (path: string) => void) => (
+      <SalesOrderItemsPage onNavigate={navigate} />
+    ),
+  },
+  {
+    path: "/sales/sales-order-items/detail/:id",
+    element: (navigate: (path: string) => void) => (
+      <SalesOrderItemDetailPage onNavigate={navigate} />
     ),
   },
 ];
